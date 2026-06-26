@@ -1,0 +1,42 @@
+2026-06-25 14:21:01 | DEBUG    | __main__                  | Loaded profile: voip
+2026-06-25 14:21:01 | DEBUG    | __main__                  | Loaded profile: video_streaming
+2026-06-25 14:21:01 | DEBUG    | __main__                  | Loaded profile: web_browsing
+2026-06-25 14:21:01 | DEBUG    | __main__                  | Loaded profile: gaming
+2026-06-25 14:21:01 | DEBUG    | __main__                  | Loaded profile: file_transfer
+2026-06-25 14:21:01 | DEBUG    | __main__                  | Loaded profile: email
+2026-06-25 14:21:01 | DEBUG    | __main__                  | Loaded profile: cloud_storage
+2026-06-25 14:21:01 | DEBUG    | __main__                  | Loaded profile: background
+2026-06-25 14:21:01 | DEBUG    | __main__                  | Loaded profile: unknown
+2026-06-25 14:21:01 | INFO     | __main__                  | Traffic profiles loaded: ['voip', 'video_streaming', 'web_browsing', 'gaming', 'file_transfer', 'email', 'cloud_storage', 'background', 'unknown']
+2026-06-25 14:21:01 | INFO     | __main__                  | Generating dataset: 9 classes × 200 flows = 1800 total flows → dataset/raw_flow_stats.csv
+2026-06-25 14:21:01 | INFO     | __main__                  |   ✔ voip                 → 200 flows generated
+2026-06-25 14:21:04 | INFO     | __main__                  |   ✔ video_streaming      → 200 flows generated
+2026-06-25 14:21:04 | INFO     | __main__                  |   ✔ web_browsing         → 200 flows generated
+2026-06-25 14:21:04 | INFO     | __main__                  |   ✔ gaming               → 200 flows generated
+2026-06-25 14:21:32 | INFO     | __main__                  |   ✔ file_transfer        → 200 flows generated
+2026-06-25 14:21:32 | INFO     | __main__                  |   ✔ email                → 200 flows generated
+2026-06-25 14:21:32 | INFO     | __main__                  |   ✔ cloud_storage        → 200 flows generated
+2026-06-25 14:21:32 | INFO     | __main__                  |   ✔ background           → 200 flows generated
+2026-06-25 14:21:32 | INFO     | __main__                  |   ✔ unknown              → 200 flows generated
+2026-06-25 14:21:32 | INFO     | __main__                  | Dataset complete: 1800 flows written to dataset\raw_flow_stats.csv
+2026-06-26 16:00:31 | DEBUG    | __main__                  | Loaded profile: voip
+2026-06-26 16:00:31 | DEBUG    | __main__                  | Loaded profile: video_streaming
+2026-06-26 16:00:31 | DEBUG    | __main__                  | Loaded profile: web_browsing
+2026-06-26 16:00:31 | DEBUG    | __main__                  | Loaded profile: gaming
+2026-06-26 16:00:31 | DEBUG    | __main__                  | Loaded profile: file_transfer
+2026-06-26 16:00:31 | DEBUG    | __main__                  | Loaded profile: email
+2026-06-26 16:00:31 | DEBUG    | __main__                  | Loaded profile: cloud_storage
+2026-06-26 16:00:31 | DEBUG    | __main__                  | Loaded profile: background
+2026-06-26 16:00:31 | DEBUG    | __main__                  | Loaded profile: unknown
+2026-06-26 16:00:31 | INFO     | __main__                  | Traffic profiles loaded: ['voip', 'video_streaming', 'web_browsing', 'gaming', 'file_transfer', 'email', 'cloud_storage', 'background', 'unknown']
+2026-06-26 16:00:31 | INFO     | __main__                  | Generating dataset: 9 classes × 200 flows = 1800 total flows → dataset/raw_flow_stats.csv
+2026-06-26 16:00:32 | INFO     | __main__                  |   ✔ voip                 → 200 flows generated
+2026-06-26 16:00:33 | INFO     | __main__                  |   ✔ video_streaming      → 200 flows generated
+2026-06-26 16:00:33 | INFO     | __main__                  |   ✔ web_browsing         → 200 flows generated
+2026-06-26 16:00:33 | INFO     | __main__                  |   ✔ gaming               → 200 flows generated
+2026-06-26 16:00:44 | INFO     | __main__                  |   ✔ file_transfer        → 200 flows generated
+2026-06-26 16:00:44 | INFO     | __main__                  |   ✔ email                → 200 flows generated
+2026-06-26 16:00:44 | INFO     | __main__                  |   ✔ cloud_storage        → 200 flows generated
+2026-06-26 16:00:44 | INFO     | __main__                  |   ✔ background           → 200 flows generated
+2026-06-26 16:00:44 | INFO     | __main__                  |   ✔ unknown              → 200 flows generated
+2026-06-26 16:00:44 | INFO     | __main__                  | Dataset complete: 1800 flows written to dataset\raw_flow_stats.csv

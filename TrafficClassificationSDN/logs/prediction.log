@@ -1,0 +1,2 @@
+2026-06-26 16:42:05 | INFO     | sdn.prediction            | Classifier ready | model=best_model.joblib | classes=['background', 'cloud_storage', 'email', 'file_transfer', 'gaming', 'unknown', 'video_streaming', 'voip', 'web_browsing']
+2026-06-26 16:42:05 | INFO     | sdn.prediction            | Prediction: class=email conf=1.000

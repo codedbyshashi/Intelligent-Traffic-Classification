@@ -1,0 +1,120 @@
+# =============================================================================
+# config/database.yaml
+# Data Storage Configuration (CSV, future DB support)
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# Primary Storage: CSV files
+# ---------------------------------------------------------------------------
+csv:
+  raw_stats:
+    path:      "dataset/raw_flow_stats.csv"
+    delimiter: ","
+    encoding:  "utf-8"
+    write_mode: "append"              # "append" | "overwrite"
+    flush_every: 10                   # Flush to disk every N rows
+    max_rows:  500000                 # Rotate file after this many rows
+
+  processed_stats:
+    path:      "dataset/processed_flow_stats.csv"
+    delimiter: ","
+    encoding:  "utf-8"
+
+  predictions:
+    path:      "dataset/predictions_log.csv"
+    delimiter: ","
+    encoding:  "utf-8"
+    write_mode: "append"
+
+  qos_decisions:
+    path:      "dataset/qos_decisions.csv"
+    delimiter: ","
+    encoding:  "utf-8"
+    write_mode: "append"
+
+  performance_metrics:
+    path:      "results/performance_metrics.csv"
+    delimiter: ","
+    encoding:  "utf-8"
+
+# ---------------------------------------------------------------------------
+# Column Definitions — Raw Flow Statistics (25+ features)
+# ---------------------------------------------------------------------------
+flow_stats_columns:
+  - "flow_id"               # Unique flow identifier (hash of 5-tuple)
+  - "timestamp"             # ISO-8601 datetime of capture
+  - "switch_id"             # DPID of the switch (hex)
+  - "src_ip"                # Source IPv4 address
+  - "dst_ip"                # Destination IPv4 address
+  - "src_port"              # Source transport port
+  - "dst_port"              # Destination transport port
+  - "protocol"              # IANA protocol number (6=TCP, 17=UDP, 1=ICMP)
+  - "transport_layer"       # "tcp" | "udp" | "icmp" | "other"
+  - "application_type"      # Inferred app layer type
+  - "packet_count"          # Total packets in flow
+  - "byte_count"            # Total bytes in flow
+  - "flow_duration_sec"     # Flow lifetime in seconds
+  - "packets_per_sec"       # packet_count / flow_duration_sec
+  - "bytes_per_sec"         # byte_count / flow_duration_sec
+  - "avg_packet_size_bytes" # byte_count / packet_count
+  - "inter_arrival_time_ms" # Mean inter-packet arrival time
+  - "bandwidth_kbps"        # Estimated link bandwidth usage
+  - "idle_time_sec"         # Time since last packet
+  - "hard_timeout_sec"      # Flow hard timeout value
+  - "flow_priority"         # OpenFlow rule priority
+  - "packet_rate"           # Instantaneous packet rate
+  - "hop_count"             # TTL-derived hop count estimate
+  - "tcp_flags"             # OR'd TCP flag bitmap (SYN, ACK, FIN, RST...)
+  - "ttl"                   # IP TTL value from last packet
+  - "flow_bytes_per_burst"  # Average bytes per burst window
+  - "active_time_ratio"     # active_time / flow_duration (0..1)
+  - "packet_size_variance"  # Variance in packet sizes
+  - "bytes_per_flow"        # Total byte count (alias for byte_count)
+  - "queue_id"              # Assigned OVS queue (post-classification)
+  - "traffic_class"         # Ground-truth or predicted label
+
+# ---------------------------------------------------------------------------
+# Predictions Log Columns
+# ---------------------------------------------------------------------------
+prediction_columns:
+  - "timestamp"
+  - "flow_id"
+  - "predicted_class"
+  - "confidence"
+  - "model_used"
+  - "prediction_time_ms"
+  - "switch_id"
+  - "src_ip"
+  - "dst_ip"
+
+# ---------------------------------------------------------------------------
+# QoS Decisions Log Columns
+# ---------------------------------------------------------------------------
+qos_columns:
+  - "timestamp"
+  - "flow_id"
+  - "traffic_class"
+  - "assigned_priority"
+  - "assigned_queue_id"
+  - "max_bandwidth_kbps"
+  - "min_bandwidth_kbps"
+  - "dscp_mark"
+  - "meter_id"
+  - "scheduling"
+  - "flowmod_installed"
+  - "switch_id"
+
+# ---------------------------------------------------------------------------
+# Future: SQLite / PostgreSQL support (disabled by default)
+# ---------------------------------------------------------------------------
+database:
+  enabled: false
+  type: "sqlite"                    # "sqlite" | "postgresql" | "mysql"
+  sqlite:
+    path: "dataset/sdn_metrics.db"
+  postgresql:
+    host: "localhost"
+    port: 5432
+    dbname: "sdn_traffic"
+    user: "sdn_user"
+    password: "ENV:DB_PASSWORD"     # Read from environment variable

@@ -1,0 +1,136 @@
+# =============================================================================
+# config/dashboard.yaml
+# Flask Dashboard Configuration — 13-page web application
+# =============================================================================
+
+server:
+  host:              "0.0.0.0"
+  port:              5000
+  debug:             false
+  secret_key:        "sdn_intelligent_qos_2024_secret"
+  threaded:          true
+  use_reloader:      false
+
+# ---------------------------------------------------------------------------
+# WebSocket (Flask-SocketIO)
+# ---------------------------------------------------------------------------
+websocket:
+  async_mode:        "eventlet"
+  cors_allowed_origins: "*"
+  ping_timeout:      10
+  ping_interval:     5
+  refresh_ms:        2000          # Push update interval
+
+# ---------------------------------------------------------------------------
+# Pages / Routes
+# ---------------------------------------------------------------------------
+pages:
+  - name: "Home"
+    route: "/"
+    icon: "fas fa-home"
+    description: "System overview, KPI cards, live status"
+
+  - name: "Live Traffic"
+    route: "/live"
+    icon: "fas fa-broadcast-tower"
+    description: "Real-time flow table with per-flow stats"
+
+  - name: "Flow Statistics"
+    route: "/stats"
+    icon: "fas fa-table"
+    description: "Historical flow statistics, CSV download"
+
+  - name: "Topology"
+    route: "/topology"
+    icon: "fas fa-project-diagram"
+    description: "Interactive network topology graph"
+
+  - name: "ML Predictions"
+    route: "/predictions"
+    icon: "fas fa-brain"
+    description: "Prediction log, confidence scores, class distribution"
+
+  - name: "QoS Decisions"
+    route: "/qos"
+    icon: "fas fa-sliders-h"
+    description: "Queue assignments, priority decisions"
+
+  - name: "Bandwidth"
+    route: "/bandwidth"
+    icon: "fas fa-tachometer-alt"
+    description: "Per-class and per-switch bandwidth utilization"
+
+  - name: "Latency"
+    route: "/latency"
+    icon: "fas fa-stopwatch"
+    description: "Per-class latency before/after QoS"
+
+  - name: "Packet Loss"
+    route: "/packetloss"
+    icon: "fas fa-exclamation-triangle"
+    description: "Packet drop rate per flow and class"
+
+  - name: "Logs"
+    route: "/logs"
+    icon: "fas fa-file-alt"
+    description: "Live log viewer with filtering"
+
+  - name: "Graphs"
+    route: "/graphs"
+    icon: "fas fa-chart-bar"
+    description: "All evaluation and performance graphs"
+
+  - name: "Reports"
+    route: "/reports"
+    icon: "fas fa-file-pdf"
+    description: "Download all generated reports"
+
+  - name: "Settings"
+    route: "/settings"
+    icon: "fas fa-cog"
+    description: "Live configuration viewer and editor"
+
+# ---------------------------------------------------------------------------
+# REST API Endpoints
+# ---------------------------------------------------------------------------
+api:
+  base_url: "/api/v1"
+  endpoints:
+    - method: "GET"  path: "/flows"       description: "All active flows"
+    - method: "GET"  path: "/statistics"  description: "Flow statistics summary"
+    - method: "GET"  path: "/predictions" description: "ML prediction history"
+    - method: "GET"  path: "/queues"      description: "OVS queue status"
+    - method: "GET"  path: "/latency"     description: "Per-class latency data"
+    - method: "GET"  path: "/bandwidth"   description: "Bandwidth utilization"
+    - method: "GET"  path: "/packetloss"  description: "Packet loss rates"
+    - method: "GET"  path: "/dashboard"   description: "Dashboard summary JSON"
+    - method: "POST" path: "/predict"     description: "On-demand flow classification"
+    - method: "POST" path: "/assignQoS"   description: "Manual QoS policy assignment"
+
+# ---------------------------------------------------------------------------
+# Charts / Visualization
+# ---------------------------------------------------------------------------
+charts:
+  library: "chart.js"             # chart.js | plotly
+  theme: "dark"
+  max_data_points: 60             # Max points on rolling time-series charts
+  color_scheme:
+    voip:           "#f85149"
+    video:          "#ff7b72"
+    gaming:         "#d2a8ff"
+    web:            "#3fb950"
+    cloud_storage:  "#79c0ff"
+    file_transfer:  "#ffa657"
+    email:          "#e3b341"
+    background:     "#8b949e"
+    unknown:        "#6e7681"
+
+# ---------------------------------------------------------------------------
+# Display Settings
+# ---------------------------------------------------------------------------
+display:
+  max_log_lines:    200
+  max_flow_rows:    100
+  max_prediction_rows: 50
+  date_format:      "%Y-%m-%d %H:%M:%S"
+  refresh_interval_ms: 2000

@@ -1,0 +1,136 @@
+# =============================================================================
+# config/qos_policy.yaml
+# QoS Policy Definitions for each Traffic Class
+# Each class maps to: priority, queue_id, max_bandwidth_kbps, min_bandwidth_kbps,
+#                      scheduling, dscp_mark, description
+# =============================================================================
+
+# Priority scale: 1 (lowest) → 65535 (highest OpenFlow priority)
+# Queue IDs map to OVS queue configuration on each port
+# DSCP: Differentiated Services Code Point (RFC 2474)
+
+qos_policies:
+
+  voip:
+    priority: 65535               # Absolute highest — real-time voice
+    queue_id: 0
+    max_bandwidth_kbps: 512
+    min_bandwidth_kbps: 128
+    scheduling: "strict_priority"
+    dscp_mark: 46                 # EF (Expedited Forwarding)
+    color: "#FF4136"
+    description: "Voice over IP — ultra-low latency, guaranteed bandwidth"
+
+  video_streaming:
+    priority: 50000               # Very high — streaming video
+    queue_id: 1
+    max_bandwidth_kbps: 8192      # 8 Mbps for HD streaming
+    min_bandwidth_kbps: 2048
+    scheduling: "weighted_fair_queue"
+    dscp_mark: 34                 # AF41 (Assured Forwarding)
+    color: "#FF851B"
+    description: "HD Video streaming — high bandwidth, low jitter"
+
+  gaming:
+    priority: 45000               # High — interactive gaming
+    queue_id: 2
+    max_bandwidth_kbps: 2048
+    min_bandwidth_kbps: 512
+    scheduling: "weighted_fair_queue"
+    dscp_mark: 26                 # AF31
+    color: "#2ECC40"
+    description: "Online gaming — low latency, moderate bandwidth"
+
+  web_browsing:
+    priority: 30000               # Medium — interactive but tolerant
+    queue_id: 3
+    max_bandwidth_kbps: 4096
+    min_bandwidth_kbps: 256
+    scheduling: "weighted_fair_queue"
+    dscp_mark: 18                 # AF21
+    color: "#0074D9"
+    description: "HTTP/HTTPS web browsing"
+
+  cloud_storage:
+    priority: 20000               # Medium-low — background sync acceptable
+    queue_id: 4
+    max_bandwidth_kbps: 2048
+    min_bandwidth_kbps: 128
+    scheduling: "weighted_fair_queue"
+    dscp_mark: 10                 # AF11
+    color: "#7FDBFF"
+    description: "Cloud backup and sync — bandwidth sensitive"
+
+  file_transfer:
+    priority: 15000               # Low — bulk transfer, delay tolerant
+    queue_id: 5
+    max_bandwidth_kbps: 4096
+    min_bandwidth_kbps: 64
+    scheduling: "best_effort"
+    dscp_mark: 8                  # CS1
+    color: "#B10DC9"
+    description: "FTP / large file downloads"
+
+  email:
+    priority: 10000               # Low — highly delay tolerant
+    queue_id: 6
+    max_bandwidth_kbps: 512
+    min_bandwidth_kbps: 32
+    scheduling: "best_effort"
+    dscp_mark: 0                  # BE (Best Effort)
+    color: "#FFDC00"
+    description: "Email — small messages, highly delay tolerant"
+
+  background:
+    priority: 5000                # Very low — system/auto updates
+    queue_id: 7
+    max_bandwidth_kbps: 1024
+    min_bandwidth_kbps: 16
+    scheduling: "best_effort"
+    dscp_mark: 0
+    color: "#AAAAAA"
+    description: "Background system traffic — lowest priority"
+
+  unknown:
+    priority: 100                 # Minimum — unclassified traffic
+    queue_id: 7
+    max_bandwidth_kbps: 256
+    min_bandwidth_kbps: 16
+    scheduling: "best_effort"
+    dscp_mark: 0
+    color: "#555555"
+    description: "Unknown / unclassified traffic"
+
+# ---------------------------------------------------------------------------
+# Meter Configuration (OpenFlow 1.3 Meter Tables)
+# ---------------------------------------------------------------------------
+meters:
+  voip_meter:
+    meter_id: 1
+    flags: ["KBPS"]
+    rate_kbps: 512
+    burst_size: 64
+
+  video_meter:
+    meter_id: 2
+    flags: ["KBPS"]
+    rate_kbps: 8192
+    burst_size: 1024
+
+  gaming_meter:
+    meter_id: 3
+    flags: ["KBPS"]
+    rate_kbps: 2048
+    burst_size: 256
+
+  web_meter:
+    meter_id: 4
+    flags: ["KBPS"]
+    rate_kbps: 4096
+    burst_size: 512
+
+  default_meter:
+    meter_id: 5
+    flags: ["KBPS"]
+    rate_kbps: 1024
+    burst_size: 128

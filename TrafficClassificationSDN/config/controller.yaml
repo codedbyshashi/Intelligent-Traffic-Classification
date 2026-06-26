@@ -1,0 +1,57 @@
+# =============================================================================
+# config/controller.yaml
+# Ryu SDN Controller Configuration
+# =============================================================================
+
+controller:
+  # OpenFlow connection
+  host:              "127.0.0.1"
+  port:              6653            # OpenFlow standard port
+  of_version:        "OpenFlow13"
+  
+  # REST API
+  rest_host:         "127.0.0.1"
+  rest_port:         8080
+
+  # Stats polling
+  stats_poll_interval_sec: 2        # FR-2: collect stats every 2 seconds
+  stats_request_timeout:   5        # seconds before stats request times out
+
+  # Flow table management
+  idle_timeout:      30             # seconds before idle flow entry expires
+  hard_timeout:      120            # seconds before any flow entry expires
+  default_priority:  100            # base OpenFlow priority for new flows
+  table_miss_priority: 0            # lowest priority — table-miss entry
+
+  # Packet-In handling
+  buffer_id_none:    4294967295     # OFP_NO_BUFFER sentinel value
+  flood_port:        4294967288     # OFPP_FLOOD
+
+  # ARP handling
+  handle_arp:        true           # Install ARP flow rules automatically
+  arp_timeout:       300
+
+  # LLDP / topology discovery
+  observe_links:     true           # Enable --observe-links for Ryu
+
+  # Flow Mod defaults
+  flowmod:
+    cookie:           0
+    cookie_mask:      0
+    table_id:         0
+    command:          "OFPFC_ADD"
+    flags:            "OFPFF_SEND_FLOW_REM"
+
+  # Meter table
+  meters:
+    enabled:          true
+    flag:             "OFPMF_KBPS"  # Rate unit: KBPS | PKTPS
+
+  # Queue configuration
+  queues:
+    num_queues:       8
+    default_queue:    7
+
+  # Controller reliability
+  reconnect_attempts: 5
+  reconnect_delay_sec: 3

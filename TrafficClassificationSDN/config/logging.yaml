@@ -1,0 +1,104 @@
+# =============================================================================
+# config/logging.yaml
+# Per-subsystem logging configuration (8 log types)
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# Global defaults
+# ---------------------------------------------------------------------------
+global:
+  log_dir:         "logs/"
+  level:           "DEBUG"          # DEBUG | INFO | WARNING | ERROR | CRITICAL
+  format:          "%(asctime)s | %(levelname)-8s | %(name)-30s | %(message)s"
+  date_format:     "%Y-%m-%d %H:%M:%S"
+  encoding:        "utf-8"
+  max_bytes:       10485760         # 10 MB per file
+  backup_count:    5
+
+# ---------------------------------------------------------------------------
+# Subsystem Loggers
+# ---------------------------------------------------------------------------
+loggers:
+
+  controller:
+    name:         "sdn.controller"
+    file:         "logs/controller.log"
+    level:        "DEBUG"
+    description:  "OpenFlow events, FlowMod installs, Packet-In handling"
+
+  ml:
+    name:         "sdn.ml"
+    file:         "logs/ml_pipeline.log"
+    level:        "INFO"
+    description:  "Training, evaluation, prediction results"
+
+  prediction:
+    name:         "sdn.prediction"
+    file:         "logs/prediction.log"
+    level:        "INFO"
+    format:       "%(asctime)s | PREDICT | flow_id=%(flow_id)s | class=%(pred_class)s | conf=%(confidence).3f | latency_ms=%(latency_ms).2f"
+    description:  "Per-flow ML prediction log with confidence"
+
+  traffic:
+    name:         "sdn.traffic"
+    file:         "logs/traffic.log"
+    level:        "DEBUG"
+    description:  "Traffic generation events and iperf results"
+
+  qos:
+    name:         "sdn.qos"
+    file:         "logs/qos_engine.log"
+    level:        "INFO"
+    description:  "QoS policy decisions, queue/priority assignments"
+
+  error:
+    name:         "sdn.error"
+    file:         "logs/error.log"
+    level:        "ERROR"
+    description:  "All ERROR and CRITICAL messages from all subsystems"
+
+  security:
+    name:         "sdn.security"
+    file:         "logs/security.log"
+    level:        "WARNING"
+    description:  "Authentication, authorization, suspicious flows"
+
+  api:
+    name:         "sdn.api"
+    file:         "logs/api.log"
+    level:        "INFO"
+    format:       "%(asctime)s | %(method)s %(path)s | %(status)s | %(duration_ms).1fms"
+    description:  "REST API request/response log"
+
+  dashboard:
+    name:         "sdn.dashboard"
+    file:         "logs/dashboard.log"
+    level:        "INFO"
+    description:  "Flask dashboard events and WebSocket updates"
+
+  monitor:
+    name:         "sdn.monitor"
+    file:         "logs/monitor.log"
+    level:        "DEBUG"
+    description:  "Flow stats collector, polling intervals, CSV writes"
+
+# ---------------------------------------------------------------------------
+# Structured Event Log (JSON Lines format)
+# Used for post-hoc analysis and dashboard replay
+# ---------------------------------------------------------------------------
+event_log:
+  enabled:        true
+  file:           "logs/events.jsonl"
+  fields:
+    - "timestamp"
+    - "event_type"        # FLOW_DETECTED | STATS_COLLECTED | ML_PREDICT | QOS_ASSIGN | FLOWMOD_INSTALL
+    - "flow_id"
+    - "src_ip"
+    - "dst_ip"
+    - "predicted_class"
+    - "confidence"
+    - "assigned_priority"
+    - "assigned_queue"
+    - "bandwidth_kbps"
+    - "latency_ms"
+    - "switch_id"

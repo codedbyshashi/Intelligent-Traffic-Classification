@@ -1,0 +1,150 @@
+# =============================================================================
+# config/traffic.yaml
+# Traffic Class Definitions, Port Mappings, and Generation Parameters
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# Traffic Classes — ground-truth labels
+# Each class defines port/protocol fingerprint used during generation
+# ---------------------------------------------------------------------------
+traffic_classes:
+
+  voip:
+    label:        "voip"
+    description:  "Voice over IP — real-time audio/video calls"
+    protocols:    ["udp"]
+    ports:        [5060, 5061, 16384, 16385, 4569, 5004, 5005]  # SIP + RTP
+    packet_size_bytes: [160, 200, 220]     # Small fixed-size RTP payloads
+    inter_arrival_ms:  [20, 25, 30]        # ~50 pkt/sec constant rate
+    duration_sec:  60
+    bandwidth_kbps: 128
+    burstiness:   "low"
+    iperf_protocol: "udp"
+    iperf_bandwidth: "128K"
+
+  video_streaming:
+    label:        "video_streaming"
+    description:  "HTTP video streaming (YouTube, Netflix-like)"
+    protocols:    ["tcp"]
+    ports:        [80, 443, 8080, 1935]   # HTTP, HTTPS, RTMP
+    packet_size_bytes: [1000, 1200, 1400, 1500]
+    inter_arrival_ms:  [1, 5, 10]
+    duration_sec:  60
+    bandwidth_kbps: 4096
+    burstiness:   "medium"
+    iperf_protocol: "tcp"
+    iperf_bandwidth: "4M"
+
+  web_browsing:
+    label:        "web_browsing"
+    description:  "HTTP/HTTPS web page requests"
+    protocols:    ["tcp"]
+    ports:        [80, 443, 8080, 8443]
+    packet_size_bytes: [200, 500, 1000, 1400]
+    inter_arrival_ms:  [10, 50, 100, 500]  # Bursty with idle periods
+    duration_sec:  30
+    bandwidth_kbps: 1024
+    burstiness:   "high"
+    iperf_protocol: "tcp"
+    iperf_bandwidth: "1M"
+
+  gaming:
+    label:        "gaming"
+    description:  "Online gaming — low latency UDP datagrams"
+    protocols:    ["udp"]
+    ports:        [3074, 3478, 3479, 27015, 27016, 9987]  # Xbox, Steam, TS
+    packet_size_bytes: [50, 100, 150, 300]
+    inter_arrival_ms:  [16, 33, 50]         # 20-60 fps update rates
+    duration_sec:  60
+    bandwidth_kbps: 512
+    burstiness:   "medium"
+    iperf_protocol: "udp"
+    iperf_bandwidth: "512K"
+
+  file_transfer:
+    label:        "file_transfer"
+    description:  "FTP / SFTP large file downloads"
+    protocols:    ["tcp"]
+    ports:        [20, 21, 22, 990]        # FTP data, FTP ctrl, SSH, FTPS
+    packet_size_bytes: [1400, 1460, 1500]  # Maximum segment size
+    inter_arrival_ms:  [0, 1, 2]           # Back-to-back bulk transfer
+    duration_sec:  120
+    bandwidth_kbps: 8192
+    burstiness:   "low"
+    iperf_protocol: "tcp"
+    iperf_bandwidth: "8M"
+
+  email:
+    label:        "email"
+    description:  "SMTP / IMAP / POP3 email traffic"
+    protocols:    ["tcp"]
+    ports:        [25, 110, 143, 465, 587, 993, 995]
+    packet_size_bytes: [100, 500, 1000, 5000]
+    inter_arrival_ms:  [100, 500, 1000, 5000]
+    duration_sec:  30
+    bandwidth_kbps: 256
+    burstiness:   "very_high"
+    iperf_protocol: "tcp"
+    iperf_bandwidth: "256K"
+
+  cloud_storage:
+    label:        "cloud_storage"
+    description:  "Cloud sync — Dropbox, Google Drive, OneDrive"
+    protocols:    ["tcp"]
+    ports:        [443, 8443, 17500]       # HTTPS + Dropbox LanSync
+    packet_size_bytes: [800, 1200, 1400]
+    inter_arrival_ms:  [5, 20, 50]
+    duration_sec:  90
+    bandwidth_kbps: 2048
+    burstiness:   "medium"
+    iperf_protocol: "tcp"
+    iperf_bandwidth: "2M"
+
+  background:
+    label:        "background"
+    description:  "System updates, telemetry, NTP, DNS"
+    protocols:    ["udp", "tcp"]
+    ports:        [53, 123, 161, 162, 500, 514]  # DNS, NTP, SNMP, Syslog
+    packet_size_bytes: [64, 128, 256]
+    inter_arrival_ms:  [500, 1000, 2000, 5000]
+    duration_sec:  120
+    bandwidth_kbps: 64
+    burstiness:   "very_high"
+    iperf_protocol: "udp"
+    iperf_bandwidth: "64K"
+
+  unknown:
+    label:        "unknown"
+    description:  "Unclassified / mixed traffic"
+    protocols:    ["tcp", "udp"]
+    ports:        [1024, 4444, 6666, 9999, 31337]
+    packet_size_bytes: [100, 500, 1000]
+    inter_arrival_ms:  [10, 100, 1000]
+    duration_sec:  30
+    bandwidth_kbps: 256
+    burstiness:   "random"
+    iperf_protocol: "tcp"
+    iperf_bandwidth: "256K"
+
+# ---------------------------------------------------------------------------
+# Generation Parameters
+# ---------------------------------------------------------------------------
+generation:
+  flows_per_class:      100       # Number of synthetic flows to generate per class
+  iperf_duration_sec:   30        # Duration of each iperf test
+  iperf_interval_sec:   1         # Reporting interval inside iperf
+  parallel_streams:     1         # Parallel TCP streams per iperf test
+  inter_flow_delay_sec: 0.5       # Delay between starting new flows
+  capture_pcap:         false     # Optionally capture with tcpdump
+  seed:                 42        # Reproducibility seed
+
+# ---------------------------------------------------------------------------
+# Host Assignments (Mininet hosts → traffic classes)
+# ---------------------------------------------------------------------------
+host_assignments:
+  h1: "voip"
+  h2: "video_streaming"
+  h3: "web_browsing"
+  h4: "gaming"
+  h5: "file_transfer"
+  h6: "email"

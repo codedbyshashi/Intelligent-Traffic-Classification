@@ -1,0 +1,2 @@
+timestamp,switch_id,src_ip,dst_ip,src_port,dst_port,protocol,packet_count,byte_count,flow_duration_sec,packets_per_sec,bytes_per_sec,avg_packet_size_bytes,predicted_class,confidence
+2026-06-26 16:42:06,0x0000000000000000,10.0.0.1,10.0.0.2,80,443,6,10,5000,1.0,10,5000,500,web_browsing,0.9

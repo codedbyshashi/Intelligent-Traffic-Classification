@@ -1,0 +1,163 @@
+# =============================================================================
+# config/settings.yaml
+# Global configuration for the Intelligent Traffic Classification SDN Project
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# Project Metadata
+# ---------------------------------------------------------------------------
+project:
+  name: "Intelligent Traffic Classification and QoS Management in SDN"
+  version: "1.0.0"
+  authors: ["B.Tech Final Year Team"]
+  institution: "Your Institution Name"
+  year: 2024
+
+# ---------------------------------------------------------------------------
+# Controller Settings
+# ---------------------------------------------------------------------------
+controller:
+  host: "127.0.0.1"
+  port: 6653                    # OpenFlow default port
+  rest_api_host: "127.0.0.1"
+  rest_api_port: 8080           # Ryu REST API port
+  of_version: "OpenFlow13"
+  stats_poll_interval: 5        # seconds between flow stat requests
+  stats_poll_interval_sec: 2    # FR-2: collect stats every 2 seconds
+  idle_timeout: 30              # seconds before idle flow expires
+  hard_timeout: 120             # seconds before any flow expires
+  default_priority: 100         # base FlowMod priority
+
+# ---------------------------------------------------------------------------
+# Mininet Topology
+# ---------------------------------------------------------------------------
+topology:
+  num_hosts: 6
+  num_switches: 2
+  link_bandwidth_mbps: 10       # Mbps per link
+  link_delay_ms: 5              # ms propagation delay
+  link_loss_percent: 0          # % packet loss on links
+  controller_ip: "127.0.0.1"
+  controller_port: 6653
+
+# ---------------------------------------------------------------------------
+# Traffic Generation
+# ---------------------------------------------------------------------------
+traffic:
+  iperf_duration_sec: 30        # Duration of each iperf test
+  iperf_interval_sec: 1         # Reporting interval
+  num_flows_per_class: 50       # Flows to generate per traffic class
+  traffic_classes:
+    - "video_streaming"
+    - "voip"
+    - "web_browsing"
+    - "gaming"
+    - "email"
+    - "cloud_storage"
+    - "file_transfer"
+    - "background"
+    - "unknown"
+
+# ---------------------------------------------------------------------------
+# Flow Statistics Collection
+# ---------------------------------------------------------------------------
+monitor:
+  output_csv: "dataset/raw_flow_stats.csv"
+  poll_interval_sec: 5
+  features:
+    - "src_ip"
+    - "dst_ip"
+    - "src_port"
+    - "dst_port"
+    - "protocol"
+    - "packet_count"
+    - "byte_count"
+    - "flow_duration_sec"
+    - "packets_per_sec"
+    - "bytes_per_sec"
+    - "avg_packet_size_bytes"
+    - "inter_arrival_time_ms"
+    - "bandwidth_usage_kbps"
+    - "idle_timeout"
+    - "hard_timeout"
+    - "flow_priority"
+    - "switch_id"
+    - "timestamp"
+    - "traffic_class"           # Ground-truth label (for training)
+
+# ---------------------------------------------------------------------------
+# Machine Learning
+# ---------------------------------------------------------------------------
+ml:
+  raw_dataset: "dataset/raw_flow_stats.csv"
+  clean_dataset: "dataset/processed_flow_stats.csv"
+  test_size: 0.20               # 20% held-out test split
+  val_size: 0.10                # 10% validation split (of training portion)
+  random_state: 42
+  cv_folds: 5
+  models_dir: "models/"
+  best_model_path: "models/best_model.joblib"
+  label_encoder_path: "models/label_encoder.joblib"
+  scaler_path: "models/scaler.joblib"
+  confidence_threshold: 0.60    # Minimum confidence to accept a prediction
+  numerical_features:
+    - "packet_count"
+    - "byte_count"
+    - "flow_duration_sec"
+    - "packets_per_sec"
+    - "bytes_per_sec"
+    - "avg_packet_size_bytes"
+    - "inter_arrival_time_ms"
+    - "bandwidth_usage_kbps"
+    - "idle_timeout"
+    - "hard_timeout"
+    - "flow_priority"
+  categorical_features:
+    - "protocol"
+  target_column: "traffic_class"
+
+# ---------------------------------------------------------------------------
+# QoS Policy Defaults
+# ---------------------------------------------------------------------------
+qos:
+  policy_file: "config/qos_policy.yaml"
+  default_queue_id: 0
+  default_priority: 100
+  meter_id_start: 1             # First meter ID to allocate
+
+# ---------------------------------------------------------------------------
+# Dashboard
+# ---------------------------------------------------------------------------
+dashboard:
+  host: "0.0.0.0"
+  port: 5000
+  debug: false
+  secret_key: "sdn_dashboard_secret_2024"
+  max_log_lines: 200            # Lines to display in live log view
+  refresh_interval_ms: 2000    # WebSocket push interval
+
+# ---------------------------------------------------------------------------
+# Logging
+# ---------------------------------------------------------------------------
+logging:
+  log_dir: "logs/"
+  log_level: "DEBUG"            # DEBUG | INFO | WARNING | ERROR
+  log_format: "%(asctime)s | %(levelname)-8s | %(name)-25s | %(message)s"
+  date_format: "%Y-%m-%d %H:%M:%S"
+  max_bytes: 10485760           # 10 MB per log file
+  backup_count: 5
+  controller_log: "logs/controller.log"
+  ml_log: "logs/ml_pipeline.log"
+  qos_log: "logs/qos_engine.log"
+  monitor_log: "logs/monitor.log"
+  dashboard_log: "logs/dashboard.log"
+
+# ---------------------------------------------------------------------------
+# Paths
+# ---------------------------------------------------------------------------
+paths:
+  graphs_dir: "graphs/"
+  results_dir: "results/"
+  docs_dir: "docs/"
+  dataset_dir: "dataset/"
+  models_dir: "models/"

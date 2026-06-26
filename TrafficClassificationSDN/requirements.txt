@@ -1,0 +1,67 @@
+# =============================================================================
+# Intelligent Traffic Classification and QoS Management in SDN using ML
+# requirements.txt — Python Dependencies
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# SDN / Networking
+# ---------------------------------------------------------------------------
+# ryu==4.34                    # Ryu SDN controller framework
+eventlet==0.33.3             # Async networking (required by Ryu)
+netaddr==0.8.0               # IP/MAC address manipulation
+
+# ---------------------------------------------------------------------------
+# Machine Learning
+# ---------------------------------------------------------------------------
+scikit-learn==1.3.2          # ML algorithms: Decision Tree, Random Forest
+xgboost==2.0.1               # XGBoost classifier (optional but included)
+imbalanced-learn==0.11.0     # SMOTE for class imbalance handling
+joblib==1.3.2                # Model serialization / parallelism
+
+# ---------------------------------------------------------------------------
+# Data Processing
+# ---------------------------------------------------------------------------
+pandas==2.1.4                # DataFrame operations
+numpy==1.26.2                # Numerical computing
+scipy==1.11.4                # Scientific computing (outlier detection)
+
+# ---------------------------------------------------------------------------
+# Visualization
+# ---------------------------------------------------------------------------
+matplotlib==3.8.2            # Static plots (accuracy, confusion matrix, etc.)
+seaborn==0.13.0              # Enhanced statistical plots
+plotly==5.18.0               # Interactive plots for dashboard
+networkx==3.2.1              # Network topology diagrams
+kaleido==0.2.1               # Plotly static image export
+
+# ---------------------------------------------------------------------------
+# Web Dashboard
+# ---------------------------------------------------------------------------
+flask==3.0.0                 # Lightweight web framework
+flask-socketio==5.3.6        # Real-time WebSocket communication
+flask-cors==4.0.0            # Cross-origin resource sharing
+
+# ---------------------------------------------------------------------------
+# Utilities
+# ---------------------------------------------------------------------------
+pyyaml==6.0.1                # YAML config file parser
+python-dotenv==1.0.0         # .env file support
+colorlog==6.8.0              # Colored console logging
+tqdm==4.66.1                 # Progress bars for long operations
+tabulate==0.9.0              # Pretty-print tables to console
+requests==2.31.0             # HTTP requests (REST API calls to Ryu)
+psutil==5.9.7                # System resource monitoring (CPU, RAM)
+click==8.1.7                 # CLI interface builder
+
+# ---------------------------------------------------------------------------
+# Testing
+# ---------------------------------------------------------------------------
+pytest==7.4.3                # Test framework
+pytest-cov==4.1.0            # Coverage reporting
+pytest-mock==3.12.0          # Mocking support
+
+# ---------------------------------------------------------------------------
+# Report / Documentation
+# ---------------------------------------------------------------------------
+jinja2==3.1.2                # HTML templating for reports
+weasyprint==60.2             # HTML → PDF report generation (optional)

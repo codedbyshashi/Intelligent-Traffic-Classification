@@ -1,0 +1,78 @@
+2026-06-25 14:24:03 | INFO     | sdn.ml                    | === Model Training Pipeline ===
+2026-06-25 14:24:03 | INFO     | sdn.ml                    | === Data Preprocessing Pipeline ===
+2026-06-25 14:24:03 | INFO     | sdn.ml                    | Loaded 1800 rows, 31 columns from dataset\raw_flow_stats.csv
+2026-06-25 14:24:03 | DEBUG    | sdn.ml                    | Dropped columns: ['timestamp', 'switch_id', 'src_ip', 'dst_ip', 'flow_id', 'queue_id', 'application_type', 'transport_layer']
+2026-06-25 14:24:03 | INFO     | sdn.ml                    | Using 22 features: ['src_port', 'dst_port', 'protocol', 'packet_count', 'byte_count', 'flow_duration_sec', 'packets_per_sec', 'bytes_per_sec', 'avg_packet_size_bytes', 'inter_arrival_time_ms', 'bandwidth_kbps', 'idle_time_sec', 'hard_timeout_sec', 'flow_priority', 'packet_rate', 'flow_bytes_per_burst', 'active_time_ratio', 'packet_size_variance', 'bytes_per_flow', 'hop_count', 'tcp_flags', 'ttl']
+2026-06-25 14:24:03 | INFO     | sdn.ml                    | Removed 0 duplicate rows
+2026-06-25 14:24:03 | INFO     | sdn.ml                    | Cleaned dataset: 1800 rows remaining
+2026-06-25 14:24:03 | INFO     | sdn.ml                    | Classes: ['background', 'cloud_storage', 'email', 'file_transfer', 'gaming', 'unknown', 'video_streaming', 'voip', 'web_browsing']
+2026-06-25 14:24:03 | INFO     | sdn.ml                    | Split → train=1260  val=180  test=360
+2026-06-25 14:24:03 | INFO     | sdn.ml                    | Scaler saved    → models\scaler.joblib
+2026-06-25 14:24:03 | INFO     | sdn.ml                    | Encoder saved   → models\label_encoder.joblib
+2026-06-25 14:24:03 | INFO     | sdn.ml                    | Training Decision Tree...
+2026-06-25 14:24:11 | INFO     | sdn.ml                    | DT best params: {'criterion': 'gini', 'max_depth': 5, 'min_samples_split': 2} | val_score=0.9992 | time=7.4s
+2026-06-25 14:24:11 | INFO     | sdn.ml                    | Training Random Forest...
+2026-06-25 14:24:16 | INFO     | sdn.ml                    | RF best params: {'max_depth': 10, 'max_features': 'sqrt', 'n_estimators': 50} | val_score=1.0000 | time=5.3s
+2026-06-25 14:24:16 | INFO     | sdn.ml                    | Best model: Decision Tree (val_f1=1.0000)
+2026-06-25 14:24:16 | INFO     | sdn.ml                    | Saved Decision Tree → models\decision_tree.joblib
+2026-06-25 14:24:16 | INFO     | sdn.ml                    | Saved Random Forest → models\random_forest.joblib
+2026-06-25 14:24:16 | INFO     | sdn.ml                    | Best model saved → models\best_model.joblib
+2026-06-25 14:26:07 | INFO     | sdn.ml                    | === Model Evaluation Pipeline ===
+2026-06-25 14:26:07 | INFO     | sdn.ml                    | === Data Preprocessing Pipeline ===
+2026-06-25 14:26:07 | INFO     | sdn.ml                    | Loaded 1800 rows, 31 columns from dataset\raw_flow_stats.csv
+2026-06-25 14:26:07 | DEBUG    | sdn.ml                    | Dropped columns: ['timestamp', 'switch_id', 'src_ip', 'dst_ip', 'flow_id', 'queue_id', 'application_type', 'transport_layer']
+2026-06-25 14:26:07 | INFO     | sdn.ml                    | Using 22 features: ['src_port', 'dst_port', 'protocol', 'packet_count', 'byte_count', 'flow_duration_sec', 'packets_per_sec', 'bytes_per_sec', 'avg_packet_size_bytes', 'inter_arrival_time_ms', 'bandwidth_kbps', 'idle_time_sec', 'hard_timeout_sec', 'flow_priority', 'packet_rate', 'flow_bytes_per_burst', 'active_time_ratio', 'packet_size_variance', 'bytes_per_flow', 'hop_count', 'tcp_flags', 'ttl']
+2026-06-25 14:26:07 | INFO     | sdn.ml                    | Removed 0 duplicate rows
+2026-06-25 14:26:08 | INFO     | sdn.ml                    | Cleaned dataset: 1800 rows remaining
+2026-06-25 14:26:08 | INFO     | sdn.ml                    | Classes: ['background', 'cloud_storage', 'email', 'file_transfer', 'gaming', 'unknown', 'video_streaming', 'voip', 'web_browsing']
+2026-06-25 14:26:08 | INFO     | sdn.ml                    | Split → train=1260  val=180  test=360
+2026-06-25 14:26:08 | INFO     | sdn.ml                    | Scaler saved    → models\scaler.joblib
+2026-06-25 14:26:08 | INFO     | sdn.ml                    | Encoder saved   → models\label_encoder.joblib
+2026-06-25 14:26:08 | INFO     | sdn.ml                    | Loaded Decision Tree from models\decision_tree.joblib
+2026-06-25 14:26:08 | INFO     | sdn.ml                    | Loaded Random Forest from models\random_forest.joblib
+2026-06-25 14:26:08 | INFO     | sdn.ml                    | Decision Tree | acc=1.0000 f1=1.0000
+2026-06-25 14:26:08 | INFO     | sdn.ml                    | Random Forest | acc=1.0000 f1=1.0000
+2026-06-25 14:26:10 | INFO     | sdn.ml                    | Confusion matrix → graphs\confusion_matrix.png
+2026-06-25 14:26:11 | INFO     | sdn.ml                    | Accuracy comparison → graphs\accuracy_comparison.png
+2026-06-25 14:26:12 | INFO     | sdn.ml                    | Feature importance → graphs\feature_importance.png
+2026-06-25 14:26:13 | INFO     | sdn.ml                    | ROC curves → graphs\roc_curve.png
+2026-06-25 14:26:13 | INFO     | sdn.ml                    | Classification report → results\classification_report.txt
+2026-06-26 16:08:17 | INFO     | sdn.ml                    | === Model Training Pipeline ===
+2026-06-26 16:08:17 | INFO     | sdn.ml                    | === Data Preprocessing Pipeline ===
+2026-06-26 16:08:17 | INFO     | sdn.ml                    | Loaded 1800 rows, 31 columns from C:\Users\kotak\OneDrive\Desktop\semester\7th sem\Software Defined network\Intelligent Traffic Classification\TrafficClassificationSDN\dataset\raw_flow_stats.csv
+2026-06-26 16:08:17 | DEBUG    | sdn.ml                    | Dropped columns: ['timestamp', 'switch_id', 'src_ip', 'dst_ip', 'flow_id', 'queue_id', 'application_type', 'transport_layer']
+2026-06-26 16:08:17 | INFO     | sdn.ml                    | Using 22 features: ['src_port', 'dst_port', 'protocol', 'packet_count', 'byte_count', 'flow_duration_sec', 'packets_per_sec', 'bytes_per_sec', 'avg_packet_size_bytes', 'inter_arrival_time_ms', 'bandwidth_kbps', 'idle_time_sec', 'hard_timeout_sec', 'flow_priority', 'packet_rate', 'flow_bytes_per_burst', 'active_time_ratio', 'packet_size_variance', 'bytes_per_flow', 'hop_count', 'tcp_flags', 'ttl']
+2026-06-26 16:08:17 | INFO     | sdn.ml                    | Removed 0 duplicate rows
+2026-06-26 16:08:17 | INFO     | sdn.ml                    | Cleaned dataset: 1800 rows remaining
+2026-06-26 16:08:17 | INFO     | sdn.ml                    | Classes: ['background', 'cloud_storage', 'email', 'file_transfer', 'gaming', 'unknown', 'video_streaming', 'voip', 'web_browsing']
+2026-06-26 16:08:17 | INFO     | sdn.ml                    | Split → train=1260  val=180  test=360
+2026-06-26 16:08:17 | INFO     | sdn.ml                    | Scaler saved    → C:\Users\kotak\OneDrive\Desktop\semester\7th sem\Software Defined network\Intelligent Traffic Classification\TrafficClassificationSDN\models\scaler.joblib
+2026-06-26 16:08:17 | INFO     | sdn.ml                    | Encoder saved   → C:\Users\kotak\OneDrive\Desktop\semester\7th sem\Software Defined network\Intelligent Traffic Classification\TrafficClassificationSDN\models\label_encoder.joblib
+2026-06-26 16:08:17 | INFO     | sdn.ml                    | Training Decision Tree...
+2026-06-26 16:08:25 | INFO     | sdn.ml                    | DT best params: {'criterion': 'gini', 'max_depth': 5, 'min_samples_split': 2} | val_score=0.9992 | time=8.0s
+2026-06-26 16:08:25 | INFO     | sdn.ml                    | Training Random Forest...
+2026-06-26 16:08:28 | INFO     | sdn.ml                    | RF best params: {'max_depth': 10, 'max_features': 'sqrt', 'n_estimators': 50} | val_score=1.0000 | time=3.4s
+2026-06-26 16:08:28 | INFO     | sdn.ml                    | Best model: Decision Tree (val_f1=1.0000)
+2026-06-26 16:08:28 | INFO     | sdn.ml                    | Saved Decision Tree → C:\Users\kotak\OneDrive\Desktop\semester\7th sem\Software Defined network\Intelligent Traffic Classification\TrafficClassificationSDN\models\decision_tree.joblib
+2026-06-26 16:08:28 | INFO     | sdn.ml                    | Saved Random Forest → C:\Users\kotak\OneDrive\Desktop\semester\7th sem\Software Defined network\Intelligent Traffic Classification\TrafficClassificationSDN\models\random_forest.joblib
+2026-06-26 16:08:28 | INFO     | sdn.ml                    | Best model saved → C:\Users\kotak\OneDrive\Desktop\semester\7th sem\Software Defined network\Intelligent Traffic Classification\TrafficClassificationSDN\models\best_model.joblib
+2026-06-26 16:10:09 | INFO     | sdn.ml                    | === Model Evaluation Pipeline ===
+2026-06-26 16:10:09 | INFO     | sdn.ml                    | === Data Preprocessing Pipeline ===
+2026-06-26 16:10:09 | INFO     | sdn.ml                    | Loaded 1800 rows, 31 columns from C:\Users\kotak\OneDrive\Desktop\semester\7th sem\Software Defined network\Intelligent Traffic Classification\TrafficClassificationSDN\dataset\raw_flow_stats.csv
+2026-06-26 16:10:09 | DEBUG    | sdn.ml                    | Dropped columns: ['timestamp', 'switch_id', 'src_ip', 'dst_ip', 'flow_id', 'queue_id', 'application_type', 'transport_layer']
+2026-06-26 16:10:09 | INFO     | sdn.ml                    | Using 22 features: ['src_port', 'dst_port', 'protocol', 'packet_count', 'byte_count', 'flow_duration_sec', 'packets_per_sec', 'bytes_per_sec', 'avg_packet_size_bytes', 'inter_arrival_time_ms', 'bandwidth_kbps', 'idle_time_sec', 'hard_timeout_sec', 'flow_priority', 'packet_rate', 'flow_bytes_per_burst', 'active_time_ratio', 'packet_size_variance', 'bytes_per_flow', 'hop_count', 'tcp_flags', 'ttl']
+2026-06-26 16:10:09 | INFO     | sdn.ml                    | Removed 0 duplicate rows
+2026-06-26 16:10:09 | INFO     | sdn.ml                    | Cleaned dataset: 1800 rows remaining
+2026-06-26 16:10:09 | INFO     | sdn.ml                    | Classes: ['background', 'cloud_storage', 'email', 'file_transfer', 'gaming', 'unknown', 'video_streaming', 'voip', 'web_browsing']
+2026-06-26 16:10:09 | INFO     | sdn.ml                    | Split → train=1260  val=180  test=360
+2026-06-26 16:10:09 | INFO     | sdn.ml                    | Scaler saved    → C:\Users\kotak\OneDrive\Desktop\semester\7th sem\Software Defined network\Intelligent Traffic Classification\TrafficClassificationSDN\models\scaler.joblib
+2026-06-26 16:10:09 | INFO     | sdn.ml                    | Encoder saved   → C:\Users\kotak\OneDrive\Desktop\semester\7th sem\Software Defined network\Intelligent Traffic Classification\TrafficClassificationSDN\models\label_encoder.joblib
+2026-06-26 16:10:09 | INFO     | sdn.ml                    | Loaded Decision Tree from C:\Users\kotak\OneDrive\Desktop\semester\7th sem\Software Defined network\Intelligent Traffic Classification\TrafficClassificationSDN\models\decision_tree.joblib
+2026-06-26 16:10:10 | INFO     | sdn.ml                    | Loaded Random Forest from C:\Users\kotak\OneDrive\Desktop\semester\7th sem\Software Defined network\Intelligent Traffic Classification\TrafficClassificationSDN\models\random_forest.joblib
+2026-06-26 16:10:10 | INFO     | sdn.ml                    | Decision Tree | acc=1.0000 f1=1.0000
+2026-06-26 16:10:10 | INFO     | sdn.ml                    | Random Forest | acc=1.0000 f1=1.0000
+2026-06-26 16:10:10 | INFO     | sdn.ml                    | Confusion matrix → C:\Users\kotak\OneDrive\Desktop\semester\7th sem\Software Defined network\Intelligent Traffic Classification\TrafficClassificationSDN\graphs\confusion_matrix.png
+2026-06-26 16:10:10 | INFO     | sdn.ml                    | Accuracy comparison → C:\Users\kotak\OneDrive\Desktop\semester\7th sem\Software Defined network\Intelligent Traffic Classification\TrafficClassificationSDN\graphs\accuracy_comparison.png
+2026-06-26 16:10:11 | INFO     | sdn.ml                    | Feature importance → C:\Users\kotak\OneDrive\Desktop\semester\7th sem\Software Defined network\Intelligent Traffic Classification\TrafficClassificationSDN\graphs\feature_importance.png
+2026-06-26 16:10:11 | INFO     | sdn.ml                    | ROC curves → C:\Users\kotak\OneDrive\Desktop\semester\7th sem\Software Defined network\Intelligent Traffic Classification\TrafficClassificationSDN\graphs\roc_curve.png
+2026-06-26 16:10:11 | INFO     | sdn.ml                    | Classification report → C:\Users\kotak\OneDrive\Desktop\semester\7th sem\Software Defined network\Intelligent Traffic Classification\TrafficClassificationSDN\results\classification_report.txt
